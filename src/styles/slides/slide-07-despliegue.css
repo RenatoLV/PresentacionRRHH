@@ -1,0 +1,69 @@
+/* Diapositiva 7: Topología de despliegue alternativa */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+
+.option {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.option.preferred {
+  border-top: 4px solid #238c68;
+}
+
+.option.backup {
+  border-top: 4px solid #568ab6;
+}
+
+.option h3 {
+  font-size: 15px;
+  letter-spacing: 0.07em;
+}
+
+.option .flow {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  margin: 17px 0;
+}
+
+.option .flow div {
+  width: 82%;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #dce5ed;
+  border-radius: 9px;
+  text-align: center;
+  color: #345575;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.option .flow i {
+  font-style: normal;
+  color: #71899b;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.caveat {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5d7188;
+  padding: 10px 14px;
+  background: #eef3f8;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}

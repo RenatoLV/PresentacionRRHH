@@ -1,0 +1,11 @@
+/* Punto de entrada CSS modular */
+@import "./tokens.css";
+@import "./base.css";
+@import "./slides/slide-01-portada.css";
+@import "./slides/slide-02-etl.css";
+@import "./slides/slide-03-ecosistema.css";
+@import "./slides/slide-04-datos.css";
+@import "./slides/slide-05-arquitectura.css";
+@import "./slides/slide-06-requerimientos.css";
+@import "./slides/slide-07-despliegue.css";
+@import "./components/app-detail.css";

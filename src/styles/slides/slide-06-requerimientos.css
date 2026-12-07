@@ -1,0 +1,56 @@
+/* Diapositiva 6: Requerimientos técnicos para evaluación con Informática */
+.ask-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 14px 15px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  min-height: 86px;
+}
+
+.ask-num {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--teal2);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.ask strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  color: #1b7890;
+  margin-bottom: 5px;
+}
+
+.ask p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  .ask-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 470px) {
+  .ask {
+    padding: 11px;
+  }
+}

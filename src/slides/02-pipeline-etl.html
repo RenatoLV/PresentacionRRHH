@@ -1,0 +1,103 @@
+<section class="slide" data-slide="etl" aria-roledescription="diapositiva">
+  <div class="brand">GESTIÓN DE PERSONAS　·　PROPUESTA DE EVOLUCIÓN</div>
+  <div class="content">
+    <p class="eyebrow">Pipeline ETL · integración y calidad de datos</p>
+    <h2>Pipeline de integración de datos</h2>
+    <p class="lede">El proceso ETL (extracción, transformación y carga) integró archivos distribuidos por periodo y calidad contractual en un conjunto de datos tabular estandarizado para consulta y análisis.</p>
+
+    <div class="work-layout">
+      <div class="step-list">
+        <div class="step"><span class="num">1</span><span>Extraer y consolidar fuentes de datos</span></div>
+        <div class="step"><span class="num">2</span><span>Depurar errores y registros duplicados</span></div>
+        <div class="step"><span class="num">3</span><span>Normalizar esquemas y atributos</span></div>
+        <div class="step"><span class="num">4</span><span>Homologar nombres, dominios y formatos</span></div>
+        <div class="step"><span class="num">5</span><span>Definir catálogos de referencia y relaciones</span></div>
+        <div class="step"><span class="num">6</span><span>Cargar conjuntos de datos depurados en Google Sheets y/o BigQuery</span></div>
+      </div>
+
+      <div class="etl-visuals">
+        <div class="transition">
+          <div>
+            <div class="kicker">Datos dispersos</div>
+            <div class="data-mess">
+              <div class="messrow">ID　FECHA　UNIDAD　ESTADO</div>
+              <div class="messrow">UNIDAD　ID　ESTADO　FECHA</div>
+              <div class="messrow">FECHA　ID　UNIDAD　ESTADO</div>
+            </div>
+            <p class="small muted">Esquemas heterogéneos · nombres inconsistentes · catálogos no homologados</p>
+          </div>
+
+          <div class="arrows" aria-hidden="true">⟶</div>
+
+          <div>
+            <div class="kicker">Transformación y controles de calidad</div>
+            <div class="process-core">
+              <div class="process-chip">Validar registros</div>
+              <div class="process-chip">Homologar dominios</div>
+              <div class="process-chip">Normalizar esquema</div>
+              <div class="process-chip">Verificar integridad referencial</div>
+            </div>
+            <p class="small muted">Duplicados resueltos · criterios homologados</p>
+          </div>
+
+          <div class="arrows" aria-hidden="true">⟶</div>
+
+          <div>
+            <div class="kicker">Dataset analítico</div>
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>UNIDAD</th>
+                  <th>ESTADO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>001</td><td>Personas</td><td>Validado</td></tr>
+                <tr><td>002</td><td>Vínculos</td><td>Validado</td></tr>
+                <tr><td>003</td><td>Reportes</td><td>Listo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="etl-tool-cards" aria-label="Fuentes y herramientas del proceso">
+          <article class="etl-tool-card">
+            <h3>Datos dispersos</h3>
+            <ul>
+              <li>Libros Excel almacenados en Google Drive</li>
+              <li>Archivos segmentados por año, calidad contractual y periodo mensual</li>
+              <li>Esquemas de columnas y formatos heterogéneos entre archivos</li>
+            </ul>
+          </article>
+
+          <article class="etl-tool-card">
+            <h3>Transformación y controles de calidad</h3>
+            <ul>
+              <li>Transformaciones ETL y reglas de calidad implementadas en Python</li>
+              <li>Ejecución del proceso desde Google Cloud Shell</li>
+              <li>Cloud Scheduler para orquestar ejecuciones programadas</li>
+            </ul>
+          </article>
+
+          <article class="etl-tool-card">
+            <h3>Repositorio analítico</h3>
+            <ul>
+              <li>BigQuery como repositorio analítico</li>
+              <li>Consultas SQL para validación de calidad y análisis de datos</li>
+              <li>Consumo mediante tableros de control y aplicaciones</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="etl-summary">
+          <div><strong>160.055</strong><span>registros en BigQuery</span></div>
+          <div><strong>44</strong><span>atributos comunes para todas las calidades contractuales</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-callout">Resultado: conjunto de datos consolidado y normalizado, disponible para consultas y procesos institucionales.</div>
+  </div>
+  <div class="foot"><span>OFICINA DE MOVIMIENTO DE PERSONAL　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>02 / 07</strong></div>
+</section>

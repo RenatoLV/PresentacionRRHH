@@ -1,0 +1,19 @@
+/* Sistema de diseño municipal — variables globales */
+:root {
+  --canvas-width: 100vw;
+  --navy: #12365f;
+  --navy2: #12365f;
+  --teal: #079e9a;
+  --teal2: #e5f6f4;
+  --ink: #18385f;
+  --muted: #58708f;
+  --line: #d2dfed;
+  --paper: #f2f6fb;
+  --white: #fff;
+  --green: #079e9a;
+  --red: #b4232a;
+  --blue: #2378a8;
+  --purple: #2378a8;
+  --gold: #2378a8;
+  --shadow: 0 18px 45px rgba(27, 57, 85, 0.09);
+}

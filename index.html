@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Gestión de Personas · Propuesta de evolución</title>
+  <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="Presentación: evolución de la Plataforma de Gestión de Personas"></main>
+
+  <!-- Lightbox modal nativo compartido para capturas ampliadas -->
+  <dialog class="app-lightbox" id="appLightbox" closedby="any" aria-labelledby="appLightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <h1 id="appLightboxTitle">Vista ampliada</h1>
+        <form method="dialog">
+          <button id="closeAppLightbox" type="submit" autofocus>Cerrar ✕</button>
+        </form>
+      </div>
+      <div class="lightbox-stage" id="appLightboxStage">
+        <img id="appLightboxImage" src="" alt="">
+        <div id="appLightboxMasks" aria-hidden="true"></div>
+      </div>
+      <p id="appLightboxCaption"></p>
+    </div>
+  </dialog>
+
+  <nav class="controls" aria-label="Controles de presentación">
+    <button id="prev" type="button" aria-label="Diapositiva anterior">← Anterior</button>
+    <span class="counter" id="counter" aria-live="polite">01 / 07</span>
+    <button id="next" type="button" aria-label="Diapositiva siguiente">Siguiente →</button>
+  </nav>
+
+  <div class="progress" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+    <span id="bar"></span>
+  </div>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

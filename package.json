@@ -1,0 +1,15 @@
+{
+  "name": "presentacion-rrhh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Presentación modular interactiva: Arquitectura y evolución de la Plataforma de Gestión de Personas (Municipalidad de Coquimbo).",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

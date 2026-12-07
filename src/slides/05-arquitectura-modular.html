@@ -1,0 +1,53 @@
+<section class="slide" data-slide="arquitectura" aria-roledescription="diapositiva">
+  <div class="brand">GESTIÓN DE PERSONAS　·　PROPUESTA DE EVOLUCIÓN</div>
+  <div class="content">
+    <p class="eyebrow">Arquitectura lógica de aplicaciones e integración</p>
+    <h2>Plataforma modular con extensiones controladas</h2>
+    <p class="lede">Los nuevos requerimientos se implementan como módulos comunes. La analítica y los reportes se centralizan; las automatizaciones excepcionales mantienen alcance y permisos limitados.</p>
+
+    <div class="operation-map">
+      <div class="data-node">
+        <span class="kicker">CAPA DE DATOS OMP</span>
+        <strong>SGBD institucional por definir</strong>
+        <small>Esquema relacional OMP</small>
+      </div>
+      <div class="flow-chevron">→</div>
+      <div class="platform-node">
+        <strong>Capa de servicios</strong>
+        <span>Aplicación interna y APIs con control de acceso por roles</span>
+        <div class="module-row">
+          <span>Módulos funcionales</span>
+          <span>Servicios compartidos</span>
+          <span>Reglas de negocio</span>
+        </div>
+      </div>
+      <div class="flow-chevron">→</div>
+      <div class="service-node">
+        Capa de analítica y reportes
+        <small>Consultas y seguimiento transversal</small>
+      </div>
+    </div>
+
+    <div class="big-callout">La arquitectura modular concentra funciones y reporting en una plataforma común, reduciendo integraciones y componentes independientes por requerimiento.</div>
+
+    <div class="urgent-path">
+      <div>
+        <strong>REQUERIMIENTO DE ATENCIÓN INMEDIATA</strong>
+        <span>Implementar una automatización de alcance acotado</span>
+      </div>
+      <div class="flow-chevron">→</div>
+      <div>
+        <strong>EXTENSIÓN TEMPORAL EN APPS SCRIPT</strong>
+        <span>Ejecución excepcional con permisos mínimos</span>
+      </div>
+      <div class="flow-chevron">→</div>
+      <div>
+        <strong>INTEGRACIÓN DE SOLO LECTURA</strong>
+        <span>Puede consultar fuentes autorizadas mediante JDBC o API, sujeto a compatibilidad del motor, conectividad de red y permisos.</span>
+      </div>
+    </div>
+
+    <p class="source-cite">JDBC en Apps Script requiere un motor compatible, conectividad habilitada y un rol de solo lectura configurado por Informática. <a href="https://developers.google.com/apps-script/guides/jdbc" target="_blank" rel="noopener noreferrer">Documentación oficial de Google</a>.</p>
+  </div>
+  <div class="foot"><span>OFICINA DE MOVIMIENTO DE PERSONAL　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>05 / 07</strong></div>
+</section>

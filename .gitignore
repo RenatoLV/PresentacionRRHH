@@ -1,0 +1,13 @@
+# Salida generada (se reconstruye con `npm run build`)
+dist/
+
+# Dependencias (si se agregan herramientas locales)
+node_modules/
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/settings.json
+.idea/

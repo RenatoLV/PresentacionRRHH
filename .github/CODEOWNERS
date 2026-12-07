@@ -1,0 +1,19 @@
+# Propietarios de código para trabajar en paralelo sin conflictos
+# GitHub asigna automáticamente revisores según la carpeta modificada.
+
+# Configuración general, estilos base y diapositivas transversales
+* @RenatoLV
+
+# Oficina de Movimiento de Personal — Bastián
+/src/oficinas/bastian/ @bastianfigueroabaez-hub
+/assets/nomina-screens/ @bastianfigueroabaez-hub
+/assets/contract-screens/ @bastianfigueroabaez-hub
+/assets/new-income-screens/ @bastianfigueroabaez-hub
+
+# Oficina de Fiscalización — Natalia
+/src/oficinas/natalia/ @natiaab
+/assets/fiscalizacion-screens/ @natiaab
+/assets/hours-ordered-screens/ @natiaab
+
+# Dirección — Renato
+/src/oficinas/renato/ @RenatoLV

@@ -1,0 +1,56 @@
+<section class="slide" data-slide="datos" aria-roledescription="diapositiva">
+  <div class="brand">GESTIÓN DE PERSONAS　·　PROPUESTA DE EVOLUCIÓN</div>
+  <div class="content">
+    <p class="eyebrow">Arquitectura objetivo · capa de datos</p>
+    <h2>Entorno de datos segregado en infraestructura municipal</h2>
+    <p class="lede">Informática administra la infraestructura y el sistema gestor de bases de datos (SGBD). La Oficina de Movimiento de Personal (OMP) opera sus estructuras y aplicaciones con permisos delegados y delimitados por alcance.</p>
+
+    <div class="migration-lane">
+      <span>Orígenes actuales en Sheets</span>
+      <b>→</b>
+      <span>ETL y migración por fases</span>
+      <b>→</b>
+      <span>Modelo relacional OMP</span>
+    </div>
+
+    <div class="server-boundary">
+      <div class="server-head">
+        <strong>INFRAESTRUCTURA MUNICIPAL</strong>
+        <span>Cómputo, SGBD, red, seguridad y respaldos administrados por Informática</span>
+      </div>
+
+      <div class="zone-grid">
+        <article class="zone zone-protected">
+          <span class="zone-label">Bases y esquemas institucionales administrados por Informática</span>
+          <div class="lock-tag">CONTROL DE ACCESO BASADO EN ROLES (RBAC)</div>
+          <h3>Segmentación y permisos por rol</h3>
+          <p>Sin privilegios de modificación sobre bases institucionales. El acceso a fuentes externas se limita a lectura autorizada.</p>
+        </article>
+
+        <div class="readonly-bridge">
+          <span>Acceso de lectura<br>autorizado</span>
+          <i>→</i>
+          <span>fuentes autorizadas</span>
+        </div>
+
+        <article class="zone zone-own">
+          <span class="zone-label">Espacio de datos · OMP</span>
+          <h3>Base independiente o esquema dedicado, por definir con Informática</h3>
+          <p>Entorno inicial para migrar y normalizar datos operativos, sujeto al diseño de seguridad y respaldos institucionales.</p>
+          <div class="schema-cap">OBJETOS DE BASE DE DATOS · MODELO RELACIONAL</div>
+          <div class="schema-tables">
+            <span>Tablas relacionadas</span>
+            <b>↔</b>
+            <span>Claves foráneas</span>
+            <b>↔</b>
+            <span>Integridad referencial</span>
+          </div>
+          <p style="margin-top: 10px">Permisos acotados para crear y mantener objetos y datos del espacio OMP, según la matriz de roles acordada.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="governance-note">Separación de responsabilidades: Informática administra la plataforma y las fuentes institucionales; OMP mantiene sus objetos de datos y consume otras fuentes con autorización.</div>
+  </div>
+  <div class="foot"><span>OFICINA DE MOVIMIENTO DE PERSONAL　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>04 / 07</strong></div>
+</section>

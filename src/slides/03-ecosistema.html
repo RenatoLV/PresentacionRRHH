@@ -1,0 +1,67 @@
+<section class="slide" data-slide="ecosistema" aria-roledescription="diapositiva">
+  <div class="brand">GESTIÓN DE PERSONAS　·　PROPUESTA DE EVOLUCIÓN</div>
+  <div class="content">
+    <div class="ecosystem-view" id="ecosystemView">
+      <p class="eyebrow">Arquitectura actual · persistencia distribuida e integración puntual</p>
+      <h2>Aplicaciones con persistencia independiente e integración con fuentes comunes</h2>
+      <p class="lede">Cada aplicación mantiene su propio registro operativo. Cuando el flujo lo requiere, incorpora extractos de CAS Chile para validar datos.</p>
+
+      <div class="interact-layout">
+        <div class="ecosystem-map">
+          <div class="sources-column">
+            <div class="sources-pair">
+              <div class="source-card source-master">
+                <span class="source-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div>
+                  <strong>Hoja Nómina Maestro</strong>
+                  <small>Fuente compartida en Google Sheets · modelo tabular no relacional</small>
+                </div>
+              </div>
+              <div class="source-card source-cas">
+                <span class="source-symbol" aria-hidden="true">↓</span>
+                <div>
+                  <strong>CAS Chile</strong>
+                  <small>Extractos descargados para integración y validación según el flujo</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric"><b>14</b><span>pestañas en Nómina Maestro</span></div>
+            <div class="metric"><b>≈43</b><span>columnas por calidad contractual</span></div>
+            <div class="metric"><b>&gt;3.000</b><span>registros operativos</span></div>
+            <div class="metric"><b>13</b><span>aplicaciones inventariadas · ampliables según demanda</span></div>
+          </div>
+
+          <aside class="story-panel" id="growthPanel">
+            <h3>Efectos del crecimiento del ecosistema</h3>
+            <ol class="growth-sequence">
+              <li>Nuevo requerimiento funcional</li>
+              <li>Nuevo desarrollo o automatización</li>
+              <li>Aumento de integraciones y componentes por mantener</li>
+              <li>Mayor carga de mantenimiento</li>
+            </ol>
+            <div class="support-impact">
+              <strong>La carga de mantenimiento ya compromete capacidad operativa.</strong>
+              <p>La coexistencia de múltiples aplicaciones incrementa el costo de soporte; la transición requiere fases y gestión de dependencias.</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Renderizado dinámicamente desde src/oficinas/{bastian,natalia,renato}/ -->
+        <div class="department-apps" id="departmentApps" aria-label="Aplicaciones agrupadas por oficina"></div>
+      </div>
+    </div>
+
+    <!-- Vista de detalle unificada (renderizada dinámicamente según la app seleccionada) -->
+    <div class="app-detail-view" id="appDetailView" hidden>
+      <div class="detail-topbar">
+        <span id="detailSectionName">FLUJO REAL · APLICACIÓN</span>
+        <button type="button" id="backToApps">← Volver al ecosistema</button>
+      </div>
+      <div class="detail-body" id="appDetailBody"></div>
+    </div>
+  </div>
+  <div class="foot"><span>OFICINA DE MOVIMIENTO DE PERSONAL　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>03 / 07</strong></div>
+</section>

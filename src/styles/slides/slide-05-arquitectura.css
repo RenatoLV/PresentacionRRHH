@@ -1,0 +1,144 @@
+/* Diapositiva 5: Plataforma modular con extensiones controladas */
+.operation-map {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) 28px minmax(310px, 1.55fr) 28px minmax(155px, 0.8fr);
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+.data-node {
+  padding: 16px 14px;
+  text-align: center;
+  border: 1px solid #8ab9ce;
+  background: linear-gradient(140deg, #e7f3fa, #ecf7f2);
+  border-radius: 13px;
+}
+
+.data-node strong {
+  display: block;
+  color: var(--navy);
+  font-size: 16px;
+  margin: 7px 0 5px;
+}
+
+.data-node small {
+  font-size: 12px;
+  color: #61798d;
+}
+
+.flow-chevron {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 800;
+  color: #208f8c;
+}
+
+.platform-node {
+  padding: 15px 18px;
+  text-align: center;
+  background: #f0f6fb;
+  border: 1px solid #b8cfdf;
+  border-radius: 14px;
+}
+
+.platform-node strong {
+  display: block;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.platform-node > span {
+  font-size: 12px;
+  color: #60788d;
+}
+
+.module-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 11px;
+  flex-wrap: wrap;
+}
+
+.module-row span {
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid #d8e3e9;
+  border-radius: 7px;
+  color: #41627d;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.service-node {
+  padding: 15px 12px;
+  text-align: center;
+  border-bottom: 3px solid #4aa69a;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 7px 17px rgba(35, 71, 98, 0.06);
+  font-size: 14px;
+  font-weight: 800;
+  color: #2d5271;
+}
+
+.service-node small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b8295;
+}
+
+.urgent-path {
+  display: grid;
+  grid-template-columns: 1fr 30px 1.2fr 30px 1.2fr;
+  gap: 9px;
+  align-items: center;
+  background: #fff7e8;
+  border: 1px solid #f0dfb8;
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-top: 15px;
+}
+
+.urgent-path strong {
+  display: block;
+  font-size: 12px;
+  color: #775816;
+}
+
+.urgent-path span {
+  font-size: 11px;
+  color: #786b50;
+  line-height: 1.35;
+}
+
+.urgent-path .flow-chevron {
+  color: #bf8c21;
+}
+
+.source-cite {
+  font-size: 10px;
+  color: #6b7d8c;
+  margin: 8px 0 0;
+}
+
+.source-cite a {
+  color: #157f8b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .operation-map,
+  .urgent-path {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .flow-chevron {
+    transform: rotate(90deg);
+  }
+}
