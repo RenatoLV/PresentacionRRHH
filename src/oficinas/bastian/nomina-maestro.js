@@ -20,7 +20,7 @@ export const nominaMaestro = {
     },
     {
       label: 'CAMBIOS PROGRAMADOS',
-      title: '⚙️ TAREAS PROGRAMADAS',
+      title: 'Tareas programadas',
       description: 'Los movimientos con fecha futura se almacenan en una cola; una tarea diaria procesa los registros vencidos.'
     },
     {

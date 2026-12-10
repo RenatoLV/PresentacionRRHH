@@ -1,11 +1,15 @@
 /**
- * Controlador de navegación de diapositivas, cabecera institucional y progreso.
+ * Controlador de navegación de diapositivas, cabecera institucional, selector de versión y progreso.
  */
-export function initDeck(config) {
+export function initDeck(config, options = {}) {
   const slides = [...document.querySelectorAll('.slide')];
   if (!slides.length) return null;
 
+  const { activeVersion = config.defaultVersion || 'actual', onSwitchVersion } = options;
+  const versionMeta = config.versions?.[activeVersion];
   const total = slides.length;
+  const controller = new AbortController();
+  const { signal } = controller;
 
   slides.forEach((slide, index) => {
     slide.setAttribute('aria-label', `${index + 1} de ${total}`);
@@ -30,19 +34,50 @@ export function initDeck(config) {
     name.textContent = config.brand.title;
 
     const subtitle = document.createElement('small');
-    subtitle.textContent = config.brand.subtitle;
+    subtitle.textContent = versionMeta?.subtitle || config.brand.subtitle;
 
     title.append(name, subtitle);
     lockup.append(logo, title);
+
+    const actions = document.createElement('div');
+    actions.className = 'brand-actions';
+
+    const versionList = Object.values(config.versions || {});
+    if (versionList.length > 1 && typeof onSwitchVersion === 'function') {
+      const versionSelect = document.createElement('select');
+      versionSelect.className = 'version-select';
+      versionSelect.setAttribute('aria-label', 'Seleccionar versión de la presentación');
+
+      // Mostrar en orden ascendente: Versión 1.0, Versión 1.1
+      const ordered = [
+        config.versions.original,
+        config.versions.actual
+      ].filter(Boolean);
+
+      ordered.forEach((ver) => {
+        const opt = document.createElement('option');
+        opt.value = ver.id;
+        opt.textContent = ver.label;
+        opt.selected = ver.id === activeVersion;
+        versionSelect.append(opt);
+      });
+
+      versionSelect.addEventListener('change', (event) => {
+        onSwitchVersion(event.target.value);
+      }, { signal });
+
+      actions.append(versionSelect);
+    }
 
     const printButton = document.createElement('button');
     printButton.type = 'button';
     printButton.className = 'print-button';
     printButton.textContent = config.brand.printLabel;
     printButton.setAttribute('aria-label', config.brand.printAriaLabel);
-    printButton.addEventListener('click', () => window.print());
+    printButton.addEventListener('click', () => window.print(), { signal });
+    actions.append(printButton);
 
-    brand.replaceChildren(lockup, printButton);
+    brand.replaceChildren(lockup, actions);
   });
 
   const counter = document.getElementById('counter');
@@ -82,8 +117,8 @@ export function initDeck(config) {
     document.title = `${currentIndex + 1} · ${heading} — ${config.documentTitleSuffix}`;
   }
 
-  prevButton?.addEventListener('click', () => show(currentIndex - 1));
-  nextButton?.addEventListener('click', () => show(currentIndex === total - 1 ? 0 : currentIndex + 1));
+  prevButton?.addEventListener('click', () => show(currentIndex - 1), { signal });
+  nextButton?.addEventListener('click', () => show(currentIndex === total - 1 ? 0 : currentIndex + 1), { signal });
 
   document.addEventListener('keydown', (event) => {
     const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
@@ -105,12 +140,12 @@ export function initDeck(config) {
     } else if (event.key === 'End') {
       show(total - 1);
     }
-  });
+  }, { signal });
 
   let startX = 0;
   document.addEventListener('touchstart', (event) => {
     startX = event.changedTouches[0].screenX;
-  }, { passive: true });
+  }, { passive: true, signal });
 
   document.addEventListener('touchend', (event) => {
     if (document.querySelector('dialog[open]') || document.body.classList.contains('app-detail-open')) return;
@@ -118,11 +153,14 @@ export function initDeck(config) {
     if (Math.abs(dx) > 65) {
       show(currentIndex + (dx < 0 ? 1 : -1));
     }
-  }, { passive: true });
+  }, { passive: true, signal });
 
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   const initialIndex = hashMatch ? Number(hashMatch[1]) - 1 : 0;
   show(Number.isFinite(initialIndex) ? initialIndex : 0);
 
-  return { show };
+  return {
+    show,
+    destroy: () => controller.abort()
+  };
 }

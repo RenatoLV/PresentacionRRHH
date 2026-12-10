@@ -3,14 +3,27 @@ import { OFICINAS } from '../oficinas/index.js';
 import { initDeck } from './deck.js';
 import { initEcosystem } from './ecosystem.js';
 
-async function loadSlides(deckElement) {
-  // Si el HTML ya trae las diapositivas pre-renderizadas (modo build offline), no recargarlas
-  if (deckElement.querySelectorAll('.slide').length > 0) {
+let activeDeckController = null;
+
+function resolveInitialVersion() {
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get('version');
+  if (requested && DECK_CONFIG.versions?.[requested]) {
+    return requested;
+  }
+  return DECK_CONFIG.defaultVersion || 'actual';
+}
+
+async function loadVersionSlides(deckElement, versionId) {
+  // Soporte offline (build de un solo archivo): usa el mapa embebido si existe
+  if (typeof PRELOADED_VERSIONS !== 'undefined' && PRELOADED_VERSIONS[versionId]) {
+    deckElement.innerHTML = PRELOADED_VERSIONS[versionId];
     return;
   }
 
+  const version = DECK_CONFIG.versions?.[versionId] || { slides: DECK_CONFIG.slides };
   const fragments = await Promise.all(
-    DECK_CONFIG.slides.map(async (slide) => {
+    version.slides.map(async (slide) => {
       const response = await fetch(slide.file);
       if (!response.ok) {
         throw new Error(`No se pudo cargar la diapositiva ${slide.file} (HTTP ${response.status})`);
@@ -22,14 +35,42 @@ async function loadSlides(deckElement) {
   deckElement.innerHTML = fragments.join('\n');
 }
 
+async function renderVersion(deckElement, versionId, updateUrl = false) {
+  if (activeDeckController) {
+    activeDeckController.destroy();
+    activeDeckController = null;
+  }
+
+  document.body.classList.remove('app-detail-open');
+  document.body.dataset.version = versionId;
+
+  await loadVersionSlides(deckElement, versionId);
+
+  if (updateUrl && window.history?.replaceState) {
+    const url = new URL(window.location.href);
+    if (versionId === (DECK_CONFIG.defaultVersion || 'actual')) {
+      url.searchParams.delete('version');
+    } else {
+      url.searchParams.set('version', versionId);
+    }
+    url.hash = '';
+    window.history.replaceState({}, '', url);
+  }
+
+  activeDeckController = initDeck(DECK_CONFIG, {
+    activeVersion: versionId,
+    onSwitchVersion: (nextVersion) => renderVersion(deckElement, nextVersion, true)
+  });
+  initEcosystem(OFICINAS);
+}
+
 async function bootstrap() {
   const deckElement = document.getElementById('deck');
   if (!deckElement) return;
 
   try {
-    await loadSlides(deckElement);
-    initDeck(DECK_CONFIG);
-    initEcosystem(OFICINAS);
+    const initialVersion = resolveInitialVersion();
+    await renderVersion(deckElement, initialVersion, false);
   } catch (error) {
     console.error('Error al iniciar la presentación:', error);
     deckElement.innerHTML = `

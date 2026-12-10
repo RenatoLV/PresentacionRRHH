@@ -56,11 +56,16 @@ async function build() {
   // 1. Consolidar CSS
   const css = await inlineCss(path.join(ROOT, 'src/styles/main.css'));
 
-  // 2. Consolidar HTML de diapositivas
-  const slideFragments = await Promise.all(
-    DECK_CONFIG.slides.map((slide) => fs.readFile(path.join(ROOT, slide.file), 'utf8'))
-  );
-  const slidesHtml = slideFragments.join('\n');
+  // 2. Consolidar HTML de diapositivas para ambas versiones (actual + original)
+  const preloadedVersions = {};
+  const versionEntries = Object.entries(DECK_CONFIG.versions || {});
+  for (const [versionId, version] of versionEntries) {
+    const fragments = await Promise.all(
+      version.slides.map((slide) => fs.readFile(path.join(ROOT, slide.file), 'utf8'))
+    );
+    preloadedVersions[versionId] = fragments.join('\n');
+  }
+  const defaultSlidesHtml = preloadedVersions[DECK_CONFIG.defaultVersion || 'actual'] || '';
 
   // 3. Consolidar JS en un IIFE compatible con apertura offline (file://)
   const [deckJs, galleryJs, ecosystemJs, mainJs] = await Promise.all([
@@ -74,6 +79,7 @@ async function build() {
     '(() => {',
     `const DECK_CONFIG = ${safeJson(DECK_CONFIG)};`,
     `const OFICINAS = ${safeJson(OFICINAS)};`,
+    `const PRELOADED_VERSIONS = ${safeJson(preloadedVersions)};`,
     stripModuleSyntax(deckJs),
     stripModuleSyntax(galleryJs),
     stripModuleSyntax(ecosystemJs),
@@ -89,7 +95,7 @@ async function build() {
   );
   html = html.replace(
     /<main\s+class="deck"\s+id="deck"[^>]*><\/main>/i,
-    `<main class="deck" id="deck" aria-label="${DECK_CONFIG.deckAriaLabel}">\n${slidesHtml}\n</main>`
+    `<main class="deck" id="deck" aria-label="${DECK_CONFIG.deckAriaLabel}">\n${defaultSlidesHtml}\n</main>`
   );
   html = html.replace(
     /<script\s+type="module"\s+src="src\/js\/main\.js"><\/script>/i,

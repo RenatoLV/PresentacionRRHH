@@ -1,6 +1,6 @@
-import { app7 } from './app-7.js';
-import { app8 } from './app-8.js';
-import { app9 } from './app-9.js';
+import { informesHonorarios } from './informes-honorarios.js';
+import { atencionesRrhh } from './atenciones-rrhh.js';
+import { perfilesCargo } from './perfiles-cargo.js';
 
 /**
  * Dirección — Responsable: Renato (@RenatoLV)
@@ -17,8 +17,8 @@ export const oficinaRenato = {
     washColor: '#fff5e8'
   },
   apps: [
-    app7,
-    app8,
-    app9
+    informesHonorarios,
+    atencionesRrhh,
+    perfilesCargo
   ]
 };

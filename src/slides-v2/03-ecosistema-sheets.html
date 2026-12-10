@@ -1,0 +1,67 @@
+<section class="slide" data-slide="ecosistema" aria-roledescription="diapositiva">
+  <div class="brand">GESTIÓN DE PERSONAS　·　SOLICITUD A INFORMÁTICA</div>
+  <div class="content">
+    <div class="ecosystem-view" id="ecosystemView">
+      <p class="eyebrow">Situación actual · 100% Google Sheets y Apps Script</p>
+      <h2>Sistemas que hoy operan en RR.HH. sobre planillas</h2>
+      <p class="lede">Todas nuestras herramientas actuales funcionan exclusivamente con Google Sheets y Apps Script. Haz clic en cualquier sistema para ver su flujo real y capturas.</p>
+
+      <div class="interact-layout">
+        <div class="ecosystem-map">
+          <div class="sources-column">
+            <div class="sources-pair">
+              <div class="source-card source-master">
+                <span class="source-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div>
+                  <strong>Nómina Maestro (Sheets)</strong>
+                  <small>Planilla central de dotación · prioridad de migración</small>
+                </div>
+              </div>
+              <div class="source-card source-cas">
+                <span class="source-symbol" aria-hidden="true">↓</span>
+                <div>
+                  <strong>CAS Chile (descarga manual)</strong>
+                  <small>Extractos descargados a mano para cruzar y validar datos</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric"><b>14</b><span>pestañas en Nómina Maestro</span></div>
+            <div class="metric"><b>≈43</b><span>columnas por calidad</span></div>
+            <div class="metric"><b>&gt;3.000</b><span>registros activos</span></div>
+            <div class="metric"><b>2</b><span>prioridades a migrar hoy</span></div>
+          </div>
+
+          <aside class="story-panel" id="growthPanel">
+            <h3>Prioridad de migración inmediata</h3>
+            <ol class="growth-sequence">
+              <li><strong>Nómina Maestro:</strong> fuente central de dotación (salir de Sheets)</li>
+              <li><strong>Nuevos Ingresos:</strong> expedientes e incorporación (salir de Sheets)</li>
+              <li><strong>Contratos:</strong> en desarrollo por Informática (pendiente Carta Gantt)</li>
+              <li><strong>Otras oficinas:</strong> mantendrán orden y podrán sumarse después</li>
+            </ol>
+            <div class="support-impact">
+              <strong>Sostener todo en planillas ya llegó a su límite.</strong>
+              <p>Cada cambio requiere mantención manual y aumenta el riesgo operativo sobre datos críticos de personas.</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Renderizado dinámicamente desde src/oficinas/{bastian,natalia,renato}/ -->
+        <div class="department-apps" id="departmentApps" aria-label="Aplicaciones agrupadas por oficina"></div>
+      </div>
+    </div>
+
+    <!-- Vista de detalle unificada (renderizada dinámicamente según la app seleccionada) -->
+    <div class="app-detail-view" id="appDetailView" hidden>
+      <div class="detail-topbar">
+        <span id="detailSectionName">FLUJO REAL · APLICACIÓN</span>
+        <button type="button" id="backToApps">← Volver al ecosistema</button>
+      </div>
+      <div class="detail-body" id="appDetailBody"></div>
+    </div>
+  </div>
+  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>03 / 07</strong></div>
+</section>
