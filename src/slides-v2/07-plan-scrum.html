@@ -1,49 +1,97 @@
 <section class="slide" data-slide="scrum" aria-roledescription="diapositiva">
   <div class="brand">GESTIÓN DE PERSONAS　·　SOLICITUD A INFORMÁTICA</div>
   <div class="content">
-    <p class="eyebrow">Metodología de ejecución · Carta Gantt + Scrum (Sprints de 2 semanas)</p>
-    <h2>Plan Scrum para migrar Nómina Maestro y Nuevos Ingresos a SQL</h2>
-    <p class="lede">La <strong>Carta Gantt</strong> da fechas e hitos claros al Director; <strong>Scrum</strong> permite entregar y probar avances reales cada 2 semanas junto a Informática.</p>
+    <p class="eyebrow">Metodología propuesta · Scrumban (Kanban operativo + Macro-hitos tipo Carta Gantt)</p>
+    <h2>Plan Scrumban: flujo flexible con macro-hitos estimados</h2>
+    <p class="lede">Ante proyectos simultáneos y urgencias operativas, <strong>Kanban</strong> gestiona el día a día sin romper entregas y los <strong>4 macro-hitos</strong> dan visibilidad ejecutiva a Dirección (Dic 2026 – Abr 2027).</p>
 
-    <div class="v2-scrum-grid">
-      <article class="v2-sprint-card">
-        <div class="v2-sprint-head">
-          <span class="v2-badge">SPRINT 1 · SEM. 1–2</span>
-          <h3>Base SQL y modelo de datos</h3>
-        </div>
-        <p>Informática habilita la base SQL, roles acotados y respaldos. Se diseñan las tablas relacionales que reemplazan las 14 pestañas de <strong>Nómina Maestro</strong> y se evalúa lectura de CAS Chile.</p>
-        <div class="v2-sprint-demo"><strong>Demo:</strong> Base SQL en pruebas con carga inicial depurada.</div>
-      </article>
-
-      <article class="v2-sprint-card">
-        <div class="v2-sprint-head">
-          <span class="v2-badge v2-badge--teal">SPRINT 2 · SEM. 3–4</span>
-          <h3>Nómina Maestro en SQL</h3>
-        </div>
-        <p>Migración del Gestor de Estados, Mover Bajas, Tareas Programadas, Cierre Mensual y tableros para leer y escribir directo en SQL sin editar planillas.</p>
-        <div class="v2-sprint-demo"><strong>Demo:</strong> Piloto de Nómina Maestro + simulacro de cierre mensual.</div>
-      </article>
-
-      <article class="v2-sprint-card">
-        <div class="v2-sprint-head">
-          <span class="v2-badge v2-badge--teal">SPRINT 3 · SEM. 5–6</span>
-          <h3>Nuevos Ingresos e integración</h3>
-        </div>
-        <p>Migración de formularios, validaciones y jornada semanal a SQL. El traspaso escribe directo en Nómina SQL (listo para conectar con Contratos), manteniendo documentos en Drive y correos.</p>
-        <div class="v2-sprint-demo"><strong>Demo:</strong> Nuevo Ingreso completo hasta traspaso en SQL.</div>
-      </article>
-
-      <article class="v2-sprint-card v2-sprint-card--final">
-        <div class="v2-sprint-head">
-          <span class="v2-badge v2-badge--amber">SPRINT 4 · SEM. 7–8</span>
-          <h3>Pruebas y salida de Sheets</h3>
-        </div>
-        <p>Operación en paralelo (Sheets vs. SQL) para cuadrar cifras, validar permisos por perfil y respaldos con Informática, y congelar Google Sheets solo como histórico.</p>
-        <div class="v2-sprint-demo"><strong>Demo:</strong> Producción 100% en SQL institucional.</div>
-      </article>
+    <div class="scrum-bar" aria-label="Reglas Scrumban">
+      <div class="scrum-pill-group">
+        <span class="scrum-meta-pill"><strong>WIP máx. 2:</strong> cerrar tareas antes de abrir nuevas</span>
+        <span class="scrum-meta-pill"><strong>Carril Expedite:</strong> urgencias visibles y justificadas</span>
+      </div>
+      <div class="scrum-ceremonies">
+        <span>Sync semanal (15')</span><i>→</i><span>Repriorización</span><i>→</i><span>Demo por Hito</span>
+      </div>
     </div>
 
-    <div class="big-callout">Ritmo sugerido: <strong>Product Owner en RR.HH.</strong> + <strong>contraparte técnica en Informática</strong>, con seguimiento semanal breve (15 min) y demostración funcional al cierre de cada Sprint.</div>
+    <div class="scrumban-layout">
+      <!-- Parte 1: Tablero Kanban real con carril de urgencias -->
+      <div class="kanban-wrap" aria-label="Tablero Kanban operativo">
+        <div class="kanban-expedite">
+          <span class="kanban-exp-badge">CARRIL EXPEDITE (URGENCIAS)</span>
+          <span>Si entra una urgencia de otro proyecto, pasa aquí y deja visible qué tarea de la migración se pausó temporalmente.</span>
+        </div>
+        <div class="kanban-cols">
+          <div class="kanban-col">
+            <div class="kanban-head kanban-head--dark"><span>BACKLOG</span><small>Priorizado</small></div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--hr">RR.HH.</span>Formularios Nuevos Ingresos</div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Traspaso a Nómina SQL</div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--tic">TIC</span>Auditoría permisos y backup</div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-head"><span>EN CURSO</span><small>WIP ≤ 2</small></div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--tic">TIC</span>Habilitar SQL QA y roles</div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Modelo tablas (14 pestañas)</div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-head kanban-head--teal"><span>PRUEBAS QA</span><small>Validación</small></div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--hr">RR.HH.</span>Concurrencia y casos reales</div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Simulacro cierre mensual</div>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-head kanban-head--amber"><span>LISTO / HITO</span><small>Entregado</small></div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Factibilidad y alcance QA</div>
+            <div class="kanban-item"><span class="scrum-owner scrum-owner--hr">RR.HH.</span>Corte y Sheets histórico</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parte 2: Macro-hitos tipo Carta Gantt con estimación de fechas -->
+      <div class="gantt-strip" aria-label="Carta Gantt de macro-hitos estimados">
+        <article class="gantt-phase">
+          <div class="gantt-top">
+            <span class="gantt-tag">HITO 1</span>
+            <strong class="gantt-date">Dic 2026 – Ene 2027</strong>
+          </div>
+          <h3>Factibilidad y QA SQL</h3>
+          <p>Motor SQL, ambiente QA aislado, lectura CAS Chile (o carga controlada) y modelo de datos.</p>
+          <div class="gantt-bar"><span style="left: 0%; width: 26%;"></span></div>
+        </article>
+
+        <article class="gantt-phase">
+          <div class="gantt-top">
+            <span class="gantt-tag gantt-tag--teal">HITO 2</span>
+            <strong class="gantt-date">Feb 2027</strong>
+          </div>
+          <h3>Nómina Maestro en QA</h3>
+          <p>Migración de Estados, Bajas y Cierre Mensual + pruebas internas de concurrencia.</p>
+          <div class="gantt-bar"><span class="gantt-fill--teal" style="left: 25%; width: 25%;"></span></div>
+        </article>
+
+        <article class="gantt-phase">
+          <div class="gantt-top">
+            <span class="gantt-tag gantt-tag--teal">HITO 3</span>
+            <strong class="gantt-date">Mar 2027</strong>
+          </div>
+          <h3>Nuevos Ingresos en QA</h3>
+          <p>Migración de formularios y jornada + traspaso directo a Nómina SQL y pruebas integrales.</p>
+          <div class="gantt-bar"><span class="gantt-fill--teal" style="left: 50%; width: 25%;"></span></div>
+        </article>
+
+        <article class="gantt-phase gantt-phase--final">
+          <div class="gantt-top">
+            <span class="gantt-tag gantt-tag--amber">HITO 4</span>
+            <strong class="gantt-date">Abr 2027</strong>
+          </div>
+          <h3>Paralelo y Salida</h3>
+          <p>1 ciclo real en paralelo (0 diferencias), auditoría TIC y congelamiento de Sheets.</p>
+          <div class="gantt-bar"><span class="gantt-fill--amber" style="left: 74%; width: 26%;"></span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="big-callout">Fechas referenciales sujetas a prioridad operativa: los <strong>macro-hitos</strong> cumplen con el seguimiento tipo Carta Gantt para Dirección, mientras <strong>Kanban</strong> absorbe urgencias de otros proyectos con total transparencia.</div>
   </div>
   <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>07 / 08</strong></div>
 </section>
