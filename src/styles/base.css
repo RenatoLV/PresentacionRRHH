@@ -42,18 +42,128 @@ body {
 
 .slide.active {
   display: block;
-  animation: arrive 0.35s ease both;
+  animation: arriveNext 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes arrive {
+.slide.active.dir-prev {
+  animation: arrivePrev 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes arriveNext {
   from {
-    opacity: 0.4;
-    transform: translateY(8px);
+    opacity: 0;
+    transform: translateX(36px) scale(0.99);
   }
   to {
     opacity: 1;
     transform: none;
   }
+}
+
+@keyframes arrivePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-36px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Animaciones escalonadas de elementos al entrar a cada diapositiva */
+.slide.active .eyebrow {
+  animation: riseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+.slide.active h1,
+.slide.active h2 {
+  animation: riseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.slide.active .lede {
+  animation: riseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.slide.active .cover-mark,
+.slide.active .cover-outcome,
+.slide.active .v2-card,
+.slide.active .v2-compare-col,
+.slide.active .v2-role-card,
+.slide.active .v2-sprint-card,
+.slide.active .ask,
+.slide.active .option,
+.slide.active .v2-road-step,
+.slide.active .source-card,
+.slide.active .metric,
+.slide.active .story-panel,
+.slide.active .department-group,
+.slide.active .etl-tool-card,
+.slide.active .zone {
+  animation: popIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide.active .v2-card:nth-child(1),
+.slide.active .v2-compare-col:nth-child(1),
+.slide.active .v2-role-card:nth-child(1),
+.slide.active .v2-sprint-card:nth-child(1),
+.slide.active .ask:nth-child(1),
+.slide.active .option:nth-child(1),
+.slide.active .department-group:nth-child(1) { animation-delay: 0.16s; }
+
+.slide.active .v2-card:nth-child(2),
+.slide.active .v2-compare-col:nth-child(2),
+.slide.active .v2-role-card:nth-child(2),
+.slide.active .v2-sprint-card:nth-child(2),
+.slide.active .ask:nth-child(2),
+.slide.active .option:nth-child(2),
+.slide.active .department-group:nth-child(2) { animation-delay: 0.24s; }
+
+.slide.active .v2-card:nth-child(3),
+.slide.active .v2-sprint-card:nth-child(3),
+.slide.active .ask:nth-child(3),
+.slide.active .department-group:nth-child(3) { animation-delay: 0.32s; }
+
+.slide.active .v2-sprint-card:nth-child(4),
+.slide.active .ask:nth-child(4) { animation-delay: 0.4s; }
+
+.slide.active .ask:nth-child(5) { animation-delay: 0.48s; }
+
+.slide.active .big-callout,
+.slide.active .governance-note,
+.slide.active .v2-roadmap,
+.slide.active .caveat {
+  animation: riseIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+/* Modo sin animaciones (controlado desde el botón superior) */
+body.no-animations *,
+body.no-animations *::before,
+body.no-animations *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 /* Cabecera institucional */
@@ -145,6 +255,32 @@ body {
   border-color: var(--teal);
 }
 
+.anim-button {
+  flex: none;
+  padding: 9px 13px;
+  border: 1px solid #c6d6e8;
+  border-radius: 9px;
+  background: #f5f9ff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.anim-button:hover {
+  background: #e7f0fb;
+  border-color: #93b3d6;
+}
+
+.anim-button.is-off {
+  background: #f5f6f8;
+  border-color: #d7dde5;
+  color: var(--muted);
+}
+
 .print-button {
   flex: none;
   padding: 10px 15px;
@@ -164,6 +300,7 @@ body {
 }
 
 .version-select:focus-visible,
+.anim-button:focus-visible,
 .print-button:focus-visible,
 .controls button:focus-visible {
   outline: 3px solid var(--teal);
@@ -556,6 +693,32 @@ body.app-detail-open .controls {
   border-color: var(--teal);
 }
 
+.anim-button {
+  flex: none;
+  padding: 9px 13px;
+  border: 1px solid #c6d6e8;
+  border-radius: 9px;
+  background: #f5f9ff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.anim-button:hover {
+  background: #e7f0fb;
+  border-color: #93b3d6;
+}
+
+.anim-button.is-off {
+  background: #f5f6f8;
+  border-color: #d7dde5;
+  color: var(--muted);
+}
+
 .print-button {
     padding: 8px 9px;
     font-size: 12px;
@@ -680,6 +843,32 @@ body.app-detail-open .controls {
 .version-select:hover {
   background-color: #dff2f0;
   border-color: var(--teal);
+}
+
+.anim-button {
+  flex: none;
+  padding: 9px 13px;
+  border: 1px solid #c6d6e8;
+  border-radius: 9px;
+  background: #f5f9ff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.anim-button:hover {
+  background: #e7f0fb;
+  border-color: #93b3d6;
+}
+
+.anim-button.is-off {
+  background: #f5f6f8;
+  border-color: #d7dde5;
+  color: var(--muted);
 }
 
 .print-button {

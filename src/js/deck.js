@@ -11,6 +11,37 @@ export function initDeck(config, options = {}) {
   const controller = new AbortController();
   const { signal } = controller;
 
+  // Estado de animaciones (activo por defecto, persistido en localStorage)
+  const ANIM_STORAGE_KEY = 'presentacion-rrhh-animations';
+  let animationsEnabled = true;
+  try {
+    const saved = window.localStorage.getItem(ANIM_STORAGE_KEY);
+    if (saved === 'off') animationsEnabled = false;
+  } catch {
+    // Ignorar si localStorage no está disponible
+  }
+  document.body.classList.toggle('no-animations', !animationsEnabled);
+  const animButtons = [];
+
+  function syncAnimButtons() {
+    document.body.classList.toggle('no-animations', !animationsEnabled);
+    animButtons.forEach((btn) => {
+      btn.textContent = animationsEnabled ? '✦ Animaciones: ON' : 'Animaciones: OFF';
+      btn.classList.toggle('is-off', !animationsEnabled);
+      btn.setAttribute('aria-pressed', String(animationsEnabled));
+    });
+  }
+
+  function toggleAnimations() {
+    animationsEnabled = !animationsEnabled;
+    try {
+      window.localStorage.setItem(ANIM_STORAGE_KEY, animationsEnabled ? 'on' : 'off');
+    } catch {
+      // Ignorar
+    }
+    syncAnimButtons();
+  }
+
   slides.forEach((slide, index) => {
     slide.setAttribute('aria-label', `${index + 1} de ${total}`);
     const footStrong = slide.querySelector('.foot strong');
@@ -69,6 +100,14 @@ export function initDeck(config, options = {}) {
       actions.append(versionSelect);
     }
 
+    const animButton = document.createElement('button');
+    animButton.type = 'button';
+    animButton.className = 'anim-button';
+    animButton.setAttribute('aria-label', 'Activar o desactivar animaciones de transición');
+    animButton.addEventListener('click', toggleAnimations, { signal });
+    animButtons.push(animButton);
+    actions.append(animButton);
+
     const printButton = document.createElement('button');
     printButton.type = 'button';
     printButton.className = 'print-button';
@@ -79,6 +118,8 @@ export function initDeck(config, options = {}) {
 
     brand.replaceChildren(lockup, actions);
   });
+
+  syncAnimButtons();
 
   const counter = document.getElementById('counter');
   const bar = document.getElementById('bar');
@@ -93,10 +134,16 @@ export function initDeck(config, options = {}) {
   let currentIndex = 0;
 
   function show(targetIndex) {
-    currentIndex = Math.max(0, Math.min(total - 1, targetIndex));
+    const nextIndex = Math.max(0, Math.min(total - 1, targetIndex));
+    const directionClass = nextIndex < currentIndex ? 'dir-prev' : 'dir-next';
+    currentIndex = nextIndex;
     slides.forEach((slide, index) => {
       const isActive = index === currentIndex;
+      slide.classList.remove('dir-next', 'dir-prev');
       slide.classList.toggle('active', isActive);
+      if (isActive) {
+        slide.classList.add(directionClass);
+      }
       slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
     });
 
