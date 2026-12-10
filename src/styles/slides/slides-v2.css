@@ -219,6 +219,14 @@
   color: var(--teal);
 }
 
+/* Anclar los callouts finales al borde inferior de las láminas 2, 4 y 5 */
+.slide[data-slide="acta"] .big-callout,
+.slide[data-slide="limitancias"] .governance-note,
+.slide[data-slide="roles"] .big-callout {
+  margin-top: auto;
+  margin-bottom: 4px;
+}
+
 @media (max-height: 780px) {
   .v2-acta-grid,
   .v2-compare-grid,
