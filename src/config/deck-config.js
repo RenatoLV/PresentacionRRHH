@@ -27,8 +27,7 @@ export const DECK_CONFIG = {
         { id: 'acta', file: 'src/slides-v2/02-acta-antecedentes.html' },
         { id: 'ecosistema', file: 'src/slides-v2/03-ecosistema-sheets.html' },
         { id: 'limitancias', file: 'src/slides-v2/04-limitancias-sheets.html' },
-        { id: 'roles', file: 'src/slides-v2/05-trabajo-conjunto.html' },
-        { id: 'solicitudes', file: 'src/slides-v2/06-solicitudes-informatica.html' },
+        { id: 'gobernanza', file: 'src/slides-v2/05-trabajo-conjunto.html' },
         { id: 'scrum', file: 'src/slides-v2/07-plan-scrum.html' },
         { id: 'proximos-pasos', file: 'src/slides-v2/07-alternativas-pasos.html' }
       ]
@@ -54,8 +53,7 @@ export const DECK_CONFIG = {
     { id: 'acta', file: 'src/slides-v2/02-acta-antecedentes.html' },
     { id: 'ecosistema', file: 'src/slides-v2/03-ecosistema-sheets.html' },
     { id: 'limitancias', file: 'src/slides-v2/04-limitancias-sheets.html' },
-    { id: 'roles', file: 'src/slides-v2/05-trabajo-conjunto.html' },
-    { id: 'solicitudes', file: 'src/slides-v2/06-solicitudes-informatica.html' },
+    { id: 'gobernanza', file: 'src/slides-v2/05-trabajo-conjunto.html' },
     { id: 'scrum', file: 'src/slides-v2/07-plan-scrum.html' },
     { id: 'proximos-pasos', file: 'src/slides-v2/07-alternativas-pasos.html' }
   ]

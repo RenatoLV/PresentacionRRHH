@@ -1,35 +1,62 @@
-<section class="slide" data-slide="roles" aria-roledescription="diapositiva">
+<section class="slide" data-slide="gobernanza" aria-roledescription="diapositiva">
   <div class="brand">GESTIÓN DE PERSONAS　·　SOLICITUD A INFORMÁTICA</div>
   <div class="content">
-    <p class="eyebrow">Forma de trabajo propuesta · Roles claros y sin riesgos</p>
-    <h2>Cómo queremos trabajar en conjunto con Informática</h2>
-    <p class="lede">Proponemos una separación clara de responsabilidades: Informática mantiene el control total de la infraestructura y la seguridad; RR.HH. ordena y opera sus datos dentro de un espacio delimitado.</p>
+    <p class="eyebrow">Gobernanza y definiciones técnicas · transición coordinada</p>
+    <h2>Acordar responsabilidades y condiciones de la transición</h2>
+    <p class="lede">Informática resguarda la plataforma institucional y RR.HH. aporta sus datos y reglas de negocio. Para avanzar, proponemos acordar el alcance técnico, las responsabilidades y la ruta de trabajo.</p>
 
-    <div class="v2-roles-grid">
-      <article class="v2-role-card v2-role-card--it">
-        <span class="v2-badge">DEPTO. DE GESTIÓN DE SISTEMAS Y TIC</span>
-        <h3>Informática administra y resguarda</h3>
-        <ul class="v2-list">
-          <li><strong>Infraestructura y base de datos:</strong> define qué servidor y motor institucional se utiliza.</li>
-          <li><strong>Seguridad y respaldos:</strong> administra accesos, red, copias de seguridad y continuidad operativa.</li>
-          <li><strong>Sistemas municipales:</strong> resguarda CAS Chile, Presupuesto y las demás bases institucionales (RR.HH. no modifica nada ahí).</li>
-          <li><strong>Desarrollo de Contratos:</strong> lidera la app de Contratos con firma digital según la Carta Gantt acordada.</li>
-        </ul>
-      </article>
+    <div class="v2-governance-layout">
+      <section class="v2-governance-roles" aria-label="Responsabilidades por unidad">
+        <article class="v2-role-card v2-role-card--it">
+          <span class="v2-badge">INFORMÁTICA · GESTIÓN DE SISTEMAS Y TIC</span>
+          <h3>Administra y resguarda</h3>
+          <ul class="v2-list">
+            <li>Define la infraestructura, el motor de base de datos, los accesos, los respaldos y el alojamiento.</li>
+            <li>Lidera el desarrollo de Contratos y supervisa las integraciones con sistemas municipales.</li>
+          </ul>
+        </article>
 
-      <article class="v2-role-card v2-role-card--hr">
-        <span class="v2-badge v2-badge--teal">DIRECCIÓN DE RECURSOS HUMANOS</span>
-        <h3>RR.HH. prepara y opera su espacio</h3>
-        <ul class="v2-list">
-          <li><strong>Migración ordenada:</strong> limpia y estructura los datos de <strong>Nómina Maestro</strong> y <strong>Nuevos Ingresos</strong> para salir de Google Sheets por etapas.</li>
-          <li><strong>Espacio acotado:</strong> trabaja solo sobre sus propias tablas y formularios, con permisos limitados definidos por Informática.</li>
-          <li><strong>Reglas y validación:</strong> entrega reglas de negocio y participa en pruebas de Contratos y de los sistemas migrados.</li>
-          <li><strong>Continuidad diaria:</strong> mientras dura la transición, mantiene la operación sin detener la atención a funcionarios.</li>
-        </ul>
-      </article>
+        <article class="v2-role-card v2-role-card--hr">
+          <span class="v2-badge v2-badge--teal">RR.HH. · DUEÑA DEL PROCESO</span>
+          <h3>Define y valida la operación</h3>
+          <ul class="v2-list">
+            <li>Prepara el modelo de datos y entrega las reglas de negocio de Nómina Maestro y Nuevos Ingresos.</li>
+            <li>Opera sus procesos dentro de los permisos acordados, participa en pruebas y mantiene la continuidad del servicio.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="v2-governance-asks" aria-label="Acuerdos técnicos por definir">
+        <div class="v2-governance-asks-head">
+          <h3>Definiciones que necesitamos acordar</h3>
+          <p>Solicitudes para iniciar el trabajo coordinado</p>
+        </div>
+        <div class="v2-governance-ask-grid">
+          <article class="ask ask--highlight">
+            <span class="ask-num">01</span>
+            <div><strong>CARTA GANTT DE CONTRATOS</strong><p>Acordar etapas, responsables y fechas de pruebas y puesta en marcha.</p></div>
+          </article>
+          <article class="ask">
+            <span class="ask-num">02</span>
+            <div><strong>BASE DE DATOS Y AMBIENTE DE PRUEBAS</strong><p>Definir motor (SQL u otra tecnología), alojamiento, requisitos y ambiente QA.</p></div>
+          </article>
+          <article class="ask">
+            <span class="ask-num">03</span>
+            <div><strong>INTEGRACIÓN CON CAS CHILE</strong><p>Evaluar acceso de solo lectura o, como alternativa, una carga controlada.</p></div>
+          </article>
+          <article class="ask">
+            <span class="ask-num">04</span>
+            <div><strong>ACCESOS, SEGURIDAD Y RESPALDOS</strong><p>Definir roles, permisos por perfil, auditoría y política de respaldos.</p></div>
+          </article>
+          <article class="ask v2-governance-ask-wide">
+            <span class="ask-num">05</span>
+            <div><strong>ALOJAMIENTO DE APLICACIONES</strong><p>Evaluar publicación en infraestructura municipal o en nube supervisada por Informática.</p></div>
+          </article>
+        </div>
+      </section>
     </div>
 
-    <div class="big-callout">Principio de transición: <strong>Informática administra el servidor y motor SQL</strong>; <strong>RR.HH. opera solo sus tablas acotadas</strong> de Nómina Maestro y Nuevos Ingresos, migrando por etapas sin tocar otras bases ni detener la atención diaria.</div>
+    <div class="big-callout">Principio de trabajo: <strong>Informática administra la infraestructura y los controles</strong>; <strong>RR.HH. mantiene sus datos, procesos y reglas</strong> con permisos delimitados, pruebas conjuntas y un plan que contemple las aplicaciones interdependientes.</div>
   </div>
-  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>05 / 08</strong></div>
+  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>05 / 07</strong></div>
 </section>

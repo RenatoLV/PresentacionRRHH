@@ -47,9 +47,9 @@
 }
 
 .v2-check-list--compact {
-  gap: 7px;
-  font-size: 13.6px;
-  line-height: 1.38;
+  gap: 10px;
+  font-size: 14.8px;
+  line-height: 1.45;
 }
 
 /* Slide 02: Acta de reunión */
@@ -82,16 +82,222 @@
   color: var(--navy);
 }
 
+/* Slide 02: dependencias de datos entre aplicaciones */
+.v2-integration-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) 34px minmax(0, 1.12fr) 34px minmax(0, 0.9fr);
+  align-items: stretch;
+  gap: 12px;
+  margin: 24px 0 16px;
+  flex: 1 1 auto;
+  min-height: 320px;
+}
+
+.v2-integration-sources {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 12px;
+}
+
+.v2-integration-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(17, 36, 58, 0.045);
+}
+
+.v2-integration-card--source {
+  border-left: 4px solid #8a69b5;
+  background: linear-gradient(145deg, #fcfaff 0%, #fff 80%);
+}
+
+.v2-integration-card--new {
+  border-left-color: #d98200;
+  background: linear-gradient(145deg, #fffaf1 0%, #fff 80%);
+}
+
+.v2-integration-card--payload {
+  border-top: 4px solid var(--teal);
+  background: linear-gradient(180deg, #f4fbfa 0%, #fff 55%);
+}
+
+.v2-integration-card--consumer {
+  border-top: 4px solid var(--navy);
+  background: linear-gradient(180deg, #f3f7fc 0%, #fff 55%);
+}
+
+.v2-integration-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 10.8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.v2-integration-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.v2-integration-card p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.v2-integration-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 9px 11px;
+  border: 1px solid #e0d7ef;
+  border-radius: 10px;
+  background: #f5f0fb;
+  color: var(--ink);
+  font-size: 12.6px;
+}
+
+.v2-integration-metric > strong {
+  color: #654b91;
+  font-size: 23px;
+}
+
+.v2-integration-metric span strong {
+  color: var(--navy);
+}
+
+.v2-integration-arrow {
+  align-self: center;
+  color: var(--teal);
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.v2-json-structure {
+  display: grid;
+  gap: 7px;
+  margin: 13px 0 10px;
+}
+
+.v2-json-structure span,
+.v2-contract-outputs span {
+  display: block;
+  padding: 11px 13px;
+  border: 1px solid #d9e6eb;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.v2-integration-card code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: #e8f6f5;
+  color: #0b6360;
+  font-family: Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.v2-integration-card .v2-integration-note {
+  color: var(--muted);
+  font-size: 12.4px;
+}
+
+.v2-contract-outputs {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.v2-state-examples {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13.8px;
+}
+
+.v2-state-examples strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f5f8fb;
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.v2-state-examples b {
+  color: var(--teal);
+  font-size: 14px;
+}
+
+.v2-integration-card .v2-state-examples {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  font-size: 11px;
+}
+
+.v2-integration-card .v2-state-examples > span {
+  flex: 0 0 100%;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.v2-integration-card .v2-state-examples strong {
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 10.8px;
+}
+
+.v2-integration-card .v2-state-examples b {
+  font-size: 11.5px;
+}
+
+.slide[data-slide="acta"] .big-callout {
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 /* Slide 04: Limitancias vs Qué resolvemos */
 .v2-compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin: 12px 0 14px;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .v2-compare-col {
-  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 24px 26px;
   border-radius: 16px;
   border: 1px solid var(--line);
   background: #fff;
@@ -107,9 +313,23 @@
   background: linear-gradient(180deg, #f4fbfa 0%, #ffffff 100%);
 }
 
+.v2-compare-col .v2-check-list--compact {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  padding-top: 4px;
+}
+
+.v2-compare-col .v2-check-list--compact li {
+  padding: 6px 0;
+}
+
 .v2-col-head h3 {
   margin: 0 0 12px;
-  font-size: 19px;
+  font-size: 21px;
   color: var(--navy);
 }
 
@@ -140,6 +360,118 @@
   margin: 0 0 12px;
   font-size: 19px;
   color: var(--navy);
+}
+
+/* Slide 05: gobernanza y solicitudes técnicas reunidas */
+.v2-governance-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  gap: 16px;
+  margin: 12px 0 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.v2-governance-roles {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.v2-governance-roles .v2-role-card {
+  padding: 18px 20px;
+}
+
+.v2-governance-roles .v2-badge {
+  margin-bottom: 7px;
+  padding: 4px 8px;
+  font-size: 9.8px;
+}
+
+.v2-governance-roles .v2-role-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.v2-governance-roles .v2-list {
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.v2-governance-asks {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #f7f9fc;
+}
+
+.v2-governance-asks-head {
+  margin-bottom: 10px;
+}
+
+.v2-governance-asks-head h3 {
+  margin: 0 0 3px;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.v2-governance-asks-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.v2-governance-ask-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.v2-governance-ask-grid .ask {
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 8px;
+  min-height: 105px;
+  padding: 14px 15px;
+  border-radius: 11px;
+}
+
+.v2-governance-ask-grid .ask-num {
+  width: 25px;
+  height: 25px;
+  font-size: 11px;
+}
+
+.v2-governance-ask-grid .ask strong {
+  font-size: 11px;
+  letter-spacing: 0.045em;
+  margin-bottom: 4px;
+}
+
+.v2-governance-ask-grid .ask p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.v2-governance-ask-wide {
+  grid-column: 1 / -1;
+  min-height: 80px !important;
+}
+
+.slide[data-slide="gobernanza"] .big-callout {
+  margin-top: auto;
+  margin-bottom: 4px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 /* Slide 06: Solicitudes concretas organizadas en 2 bloques (Acta + Factibilidad 2x2) */
@@ -190,36 +522,135 @@
 .v2-options-compact {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 12px 0 16px;
+  gap: 14px;
+  margin: 8px 0 12px;
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.v2-options-heading,
+.v2-roadmap-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--navy);
+}
+
+.v2-options-heading {
+  margin-top: 3px;
+}
+
+.v2-options-heading strong,
+.v2-roadmap-heading strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.v2-options-heading strong span,
+.v2-roadmap-heading strong span {
+  display: inline-grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5f5f3;
+  color: #078b88;
+  font-size: 12px;
+}
+
+.v2-options-heading small,
+.v2-roadmap-heading small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.v2-roadmap-heading {
+  margin: 2px 0 7px;
 }
 
 .v2-options-compact .option {
-  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 17px 20px;
   min-height: 0;
 }
 
 .v2-options-compact .option h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 10px;
+  color: var(--navy);
   font-size: 17px;
+  letter-spacing: 0;
+}
+
+.v2-options-compact .option h3 .option-marker {
+  display: inline-grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 7px;
+  background: #e6f5ee;
+  color: #1a805d;
+  font-size: 13px;
+}
+
+.v2-options-compact .option.backup h3 .option-marker {
+  background: #eaf2fa;
+  color: #346e9d;
+}
+
+.v2-options-compact .option h3 em {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e7f5ed;
+  color: #23734f;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.v2-options-compact .option.backup h3 em {
+  background: #edf3f8;
+  color: #55718a;
+}
+
+.v2-options-compact .option .v2-list {
+  gap: 8px;
+  font-size: 13.8px;
+  line-height: 1.38;
 }
 
 .v2-roadmap {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
+  align-items: stretch;
   gap: 12px;
-  padding: 16px 18px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 13px 15px;
   border-radius: 16px;
   border: 1px solid #cce3e1;
   background: #f2faf9;
 }
 
 .v2-road-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 12px 14px;
+  padding: 14px 16px;
 }
 
 .v2-road-num {
@@ -234,7 +665,7 @@
 
 .v2-road-step strong {
   display: block;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--navy);
   margin-bottom: 4px;
 }
@@ -242,11 +673,17 @@
 .v2-road-step p {
   margin: 0;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--muted);
 }
 
 .v2-road-arrow {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
   font-size: 20px;
   font-weight: 800;
   color: var(--teal);
@@ -308,8 +745,11 @@
 
 .scrumban-layout {
   display: grid;
+  grid-template-rows: minmax(200px, 1fr) auto;
   gap: 10px;
   margin-bottom: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .kanban-wrap {
@@ -318,7 +758,9 @@
   background: #f8fafc;
   padding: 8px 10px 10px;
   display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 8px;
+  min-height: 0;
 }
 
 .kanban-expedite {
@@ -331,6 +773,147 @@
   border: 1px dashed #e29999;
   font-size: 11.5px;
   color: #7a2222;
+}
+
+.kanban-ticket-slot {
+  flex: 0 0 34px;
+}
+
+.kanban-cols {
+  position: relative;
+}
+
+.kanban-cols .kanban-flow-ticket {
+  position: absolute;
+  z-index: 4;
+  top: 33px;
+  left: 8px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  width: calc(25% - 22px);
+  min-width: 0;
+  height: 32px;
+  padding: 8px 10px;
+  animation: kanbanTicketJourney 14s cubic-bezier(.4,0,.2,1) infinite;
+}
+
+.kanban-cols .kanban-flow-ticket--b {
+  top: 67px;
+  animation-delay: -4s;
+}
+
+.kanban-cols .kanban-flow-ticket--c {
+  top: 101px;
+  animation-delay: -7s;
+}
+
+.kanban-cols .kanban-flow-ticket--d {
+  top: 135px;
+  animation-delay: -10.5s;
+}
+
+.kanban-flow-ticket > strong {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.3px;
+  font-weight: 400;
+  line-height: 1.38;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kanban-ticket-status {
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: #e6f6f4;
+  color: #0b6360;
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.kanban-flow-ticket--b .kanban-ticket-status {
+  background: #e6effa;
+  color: #16447a;
+}
+
+.kanban-ticket-status::after {
+  content: "BACKLOG";
+  animation: kanbanTicketStatus 14s steps(1, end) infinite;
+}
+
+.kanban-flow-ticket--b .kanban-ticket-status::after {
+  animation-delay: -4s;
+}
+
+.kanban-flow-ticket--c .kanban-ticket-status::after {
+  animation-delay: -7s;
+}
+
+.kanban-flow-ticket--d .kanban-ticket-status::after {
+  animation-delay: -10.5s;
+}
+
+@keyframes kanbanTicketJourney {
+  0%, 12% { left: 8px; opacity: .9; }
+  17% { opacity: 1; }
+  24% { left: 8px; }
+  31%, 43% { left: calc(25% + 10px); }
+  50%, 62% { left: calc(50% + 12px); }
+  69%, 92% { left: calc(75% + 14px); }
+  95% { opacity: 1; }
+  100% { left: calc(75% + 14px); opacity: 0; }
+}
+
+@keyframes kanbanTicketStatus {
+  0%, 26% { content: "BACKLOG"; }
+  27%, 49% { content: "EN CURSO"; }
+  50%, 68% { content: "PRUEBAS QA"; }
+  69%, 100% { content: "HITO"; }
+}
+
+body.no-animations .kanban-flow-ticket {
+  animation: none;
+  left: 8px;
+}
+
+body.no-animations .kanban-flow-ticket--b {
+  top: 67px;
+  left: calc(25% + 10px);
+}
+
+body.no-animations .kanban-flow-ticket--c {
+  top: 101px;
+  left: calc(50% + 12px);
+}
+
+body.no-animations .kanban-flow-ticket--d {
+  top: 135px;
+  left: calc(75% + 14px);
+}
+
+body.no-animations .kanban-ticket-status::after {
+  animation: none;
+  content: "BACKLOG";
+}
+
+body.no-animations .kanban-flow-ticket--b .kanban-ticket-status::after {
+  content: "EN CURSO";
+}
+
+body.no-animations .kanban-flow-ticket--c .kanban-ticket-status::after {
+  content: "PRUEBAS QA";
+}
+
+body.no-animations .kanban-flow-ticket--d .kanban-ticket-status::after {
+  content: "HITO";
 }
 
 .kanban-exp-badge {
@@ -348,6 +931,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+  min-height: 0;
 }
 
 .kanban-col {
@@ -357,18 +941,19 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding-bottom: 6px;
+  justify-content: flex-start;
+  gap: 0;
+  padding-bottom: 8px;
 }
 
 .kanban-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 8px;
+  padding: 8px 10px;
   background: #edf3f9;
   border-bottom: 1px solid #d8e4f0;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
   color: var(--navy);
@@ -399,13 +984,16 @@
 }
 
 .kanban-item {
-  margin: 0 6px;
-  padding: 5px 7px;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  margin: 0 8px;
+  padding: 8px 10px;
   border-radius: 7px;
   border: 1px solid #e5ebf2;
   background: #fcfdff;
-  font-size: 11.2px;
-  line-height: 1.28;
+  font-size: 12.3px;
+  line-height: 1.38;
   color: var(--ink);
 }
 
@@ -442,10 +1030,158 @@
   gap: 10px;
 }
 
+.gantt-chart {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(17, 36, 58, 0.035);
+}
+
+.gantt-chart-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.gantt-chart-title strong {
+  font-size: 14px;
+}
+
+.gantt-chart-title span {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.gantt-axis,
+.gantt-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.25fr) minmax(0, 3fr) minmax(75px, .55fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.gantt-axis {
+  padding: 0 8px 5px;
+  border-bottom: 1px solid #dbe5ee;
+  color: #5a748b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.gantt-months {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  text-align: center;
+}
+
+.gantt-axis-window {
+  text-align: right;
+}
+
+.gantt-chart-rows {
+  display: grid;
+  gap: 2px;
+}
+
+.gantt-row {
+  min-height: 40px;
+  padding: 2px 8px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.gantt-row:last-child {
+  border-bottom: 0;
+}
+
+.gantt-row-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gantt-row-label strong {
+  overflow: hidden;
+  color: var(--navy);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gantt-row-label > div {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gantt-row-label small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gantt-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  min-width: 0;
+  height: 27px;
+  border-right: 1px solid #dce5ee;
+  border-left: 1px solid #dce5ee;
+  background-image: linear-gradient(to right, #dce5ee 1px, transparent 1px);
+  background-size: 20% 100%;
+}
+
+.gantt-timeline-bar {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 18px;
+  margin: 0 5px;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(20, 54, 82, 0.16);
+}
+
+.gantt-timeline-bar--navy { background: #21496f; }
+.gantt-timeline-bar--teal { background: #079a98; }
+.gantt-timeline-bar--amber { background: #d98200; }
+
+.gantt-row-window {
+  color: #46627a;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gantt-caption {
+  color: #55718a;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  margin: 1px 0 -5px;
+}
+
 .gantt-phase {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px;
+  padding: 14px 16px;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: #fff;
@@ -493,14 +1229,14 @@
 
 .gantt-phase h3 {
   margin: 0 0 4px;
-  font-size: 13.8px;
+  font-size: 15px;
   color: var(--navy);
 }
 
 .gantt-phase p {
   margin: 0 0 8px;
-  font-size: 11.4px;
-  line-height: 1.32;
+  font-size: 12.5px;
+  line-height: 1.4;
   color: var(--muted);
 }
 
@@ -532,7 +1268,7 @@
 /* Anclar los callouts finales al borde inferior de las láminas 2, 4, 5 y 7 */
 .slide[data-slide="acta"] .big-callout,
 .slide[data-slide="limitancias"] .governance-note,
-.slide[data-slide="roles"] .big-callout,
+.slide[data-slide="gobernanza"] .big-callout,
 .slide[data-slide="scrum"] .big-callout {
   margin-top: auto;
   margin-bottom: 4px;
@@ -547,6 +1283,7 @@
   .scrumban-layout {
     gap: 7px;
     margin-bottom: 6px;
+    grid-template-rows: minmax(170px, 1fr) auto;
   }
 
   .kanban-wrap {
@@ -567,9 +1304,27 @@
     font-size: 10.8px;
     margin-bottom: 6px;
   }
+
+  .gantt-chart {
+    padding: 8px 10px;
+  }
+
+  .gantt-row {
+    min-height: 33px;
+  }
+
+  .gantt-track {
+    height: 23px;
+  }
+
+  .gantt-timeline-bar {
+    height: 16px;
+    font-size: 8.5px;
+  }
   .v2-acta-grid,
   .v2-compare-grid,
   .v2-roles-grid,
+  .v2-governance-layout,
   .v2-options-compact {
     gap: 12px;
     margin: 8px 0 10px;
@@ -591,6 +1346,142 @@
   .v2-roadmap {
     padding: 12px 14px;
   }
+
+  .v2-governance-layout {
+    gap: 10px;
+    margin: 8px 0 10px;
+  }
+
+  .v2-governance-roles {
+    gap: 8px;
+  }
+
+  .v2-governance-roles .v2-role-card {
+    padding: 10px 12px;
+  }
+
+  .v2-governance-roles .v2-list {
+    gap: 4px;
+    font-size: 11.7px;
+    line-height: 1.25;
+  }
+
+  .v2-governance-asks {
+    padding: 10px;
+  }
+
+  .v2-governance-asks-head {
+    margin-bottom: 6px;
+  }
+
+  .v2-governance-ask-grid {
+    gap: 6px;
+  }
+
+  .v2-governance-ask-grid .ask {
+    min-height: 76px;
+    padding: 7px 8px;
+  }
+
+  .v2-governance-ask-grid .ask p {
+    font-size: 10.7px;
+    line-height: 1.25;
+  }
+
+  .slide[data-slide="gobernanza"] .big-callout {
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+
+  .v2-integration-flow {
+    gap: 8px;
+    margin: 14px 0 10px;
+    min-height: 240px;
+  }
+
+  .v2-integration-card {
+    padding: 12px 14px;
+  }
+
+  .v2-integration-card h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .v2-integration-card p {
+    font-size: 12.4px;
+    line-height: 1.35;
+  }
+
+  .v2-integration-metric {
+    margin-top: 8px;
+    padding: 6px 8px;
+    font-size: 11.4px;
+  }
+
+  .v2-integration-metric > strong {
+    font-size: 19px;
+  }
+
+  .v2-json-structure,
+  .v2-contract-outputs {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .v2-json-structure span,
+  .v2-contract-outputs span {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .v2-state-examples {
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 11.4px;
+  }
+
+  .slide[data-slide="acta"] .big-callout {
+    padding: 10px 14px;
+    font-size: 13.2px;
+  }
+
+  .v2-compare-col .v2-check-list--compact {
+    font-size: 13.5px;
+    line-height: 1.36;
+    gap: 3px;
+  }
+
+  .v2-compare-col .v2-check-list--compact li {
+    padding: 3px 0;
+  }
+
+  .kanban-ticket-slot {
+    flex-basis: 34px;
+  }
+
+  .kanban-flow-ticket {
+    top: 33px;
+    height: 32px;
+  }
+
+  .kanban-flow-ticket--b { top: 67px; }
+  .kanban-flow-ticket--c { top: 101px; }
+  .kanban-flow-ticket--d { top: 135px; }
+
+  .gantt-chart-title strong { font-size: 12.5px; }
+  .gantt-row-label strong { font-size: 10.5px; }
+  .gantt-row-label small { font-size: 8px; }
+
+  .v2-options-compact .option {
+    padding: 14px 16px;
+  }
+
+  .v2-options-compact .option .v2-list {
+    gap: 7px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
 }
 
 @media (max-width: 960px) {
@@ -599,6 +1490,8 @@
   .v2-acta-grid,
   .v2-compare-grid,
   .v2-roles-grid,
+  .v2-governance-layout,
+  .v2-governance-ask-grid,
   .v2-ask-grid,
   .v2-options-compact,
   .v2-roadmap {
@@ -607,5 +1500,27 @@
 
   .v2-road-arrow {
     display: none;
+  }
+
+  .kanban-flow-ticket {
+    display: none;
+  }
+
+  .gantt-chart {
+    overflow-x: auto;
+  }
+
+  .gantt-chart-title,
+  .gantt-axis,
+  .gantt-chart-rows {
+    min-width: 700px;
+  }
+
+  .v2-integration-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-integration-arrow {
+    transform: rotate(90deg);
   }
 }

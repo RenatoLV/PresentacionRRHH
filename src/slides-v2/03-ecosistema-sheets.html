@@ -2,49 +2,70 @@
   <div class="brand">GESTIÓN DE PERSONAS　·　SOLICITUD A INFORMÁTICA</div>
   <div class="content">
     <div class="ecosystem-view" id="ecosystemView">
-      <p class="eyebrow">Situación actual · 100% Google Sheets y Apps Script</p>
-      <h2>Sistemas que hoy operan en RR.HH. sobre planillas</h2>
-      <p class="lede">Todas nuestras herramientas actuales funcionan exclusivamente con Google Sheets y Apps Script. Haz clic en cualquier sistema para ver su flujo real y capturas.</p>
+      <p class="eyebrow">Arquitectura actual · datos compartidos e integración entre aplicaciones</p>
+      <h2>Ecosistema de RR.HH.: aplicaciones interdependientes</h2>
+      <p class="lede">Explora cada aplicación y su flujo. Nómina Maestro actúa como fuente de datos para otras oficinas y se integra con Nuevos Ingresos y Contratos mediante tareas programadas.</p>
 
       <div class="interact-layout">
         <div class="ecosystem-map">
-          <div class="sources-column">
-            <div class="sources-pair">
-              <div class="source-card source-master">
-                <span class="source-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <div>
-                  <strong>Nómina Maestro (Sheets)</strong>
-                  <small>Planilla central de dotación · prioridad de migración</small>
-                </div>
+          <aside class="story-panel" id="growthPanel">
+            <h3>Alcance de migración interdependiente</h3>
+            <div class="ecosystem-dependency-diagram" role="group" aria-label="Relación entre las aplicaciones centrales y las fuentes de datos utilizadas por Fiscalización y Dirección">
+              <svg class="ecosystem-dependency-connectors" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <marker id="ecosystemArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 z" fill="#129e9a"></path>
+                  </marker>
+                  <marker id="ecosystemBranchArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 z" fill="#8a69b5"></path>
+                  </marker>
+                  <marker id="ecosystemCasArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 z" fill="#d98200"></path>
+                  </marker>
+                </defs>
+                <path class="ecosystem-flow-line" d="M300 92 L300 148" marker-end="url(#ecosystemArrow)"></path>
+                <path class="ecosystem-flow-line" d="M198 244 L245 208" marker-end="url(#ecosystemArrow)"></path>
+                <path class="ecosystem-flow-line" d="M355 208 L402 244" marker-end="url(#ecosystemArrow)"></path>
+                <path class="ecosystem-branch-line" d="M180 48 H18 V378 H100" marker-end="url(#ecosystemBranchArrow)"></path>
+                <path class="ecosystem-cas-line" d="M414 390 H324" marker-end="url(#ecosystemCasArrow)"></path>
+              </svg>
+
+              <article class="ecosystem-app-node ecosystem-app-node--master">
+                <span>FUENTE DE DOTACIÓN</span>
+                <strong>Nómina Maestro</strong>
+                <small>Datos de funcionarios y tareas programadas por cambios de estado</small>
+              </article>
+
+              <article class="ecosystem-app-node ecosystem-app-node--new">
+                <span>INCORPORACIÓN</span>
+                <strong>Nuevos Ingresos</strong>
+                <small>Agrega personas y tareas a la misma cola</small>
+              </article>
+
+              <div class="ecosystem-task-hub">
+                <strong>Tareas programadas</strong>
+                <small>Cola compartida · DATOS_JSON</small>
               </div>
-              <div class="source-card source-cas">
-                <span class="source-symbol" aria-hidden="true">↓</span>
-                <div>
-                  <strong>CAS Chile (descarga manual)</strong>
-                  <small>Extractos descargados a mano para cruzar y validar datos</small>
-                </div>
+
+              <article class="ecosystem-app-node ecosystem-app-node--contracts">
+                <span>GENERACIÓN DOCUMENTAL</span>
+                <strong>Contratos</strong>
+                <small>Lee cada estado y produce contratos y actos administrativos</small>
+              </article>
+
+              <article class="ecosystem-cas-export" aria-label="Archivo Excel exportado manualmente desde CAS Chile; la exportación demora horas">
+                <span class="ecosystem-xlsx-icon" aria-hidden="true">XLSX</span>
+                <span><strong>Excel de CAS Chile</strong><small>Descarga manual · exportación demora horas</small></span>
+              </article>
+
+              <div class="ecosystem-dependent-node">
+                <strong>Fiscalización y Dirección</strong>
+                <span>Usan datos de Nómina Maestro y del Excel descargado desde CAS Chile</span>
               </div>
             </div>
-          </div>
-
-          <div class="metric-row">
-            <div class="metric"><b>14</b><span>pestañas en Nómina Maestro</span></div>
-            <div class="metric"><b>≈43</b><span>columnas por calidad</span></div>
-            <div class="metric"><b>&gt;3.000</b><span>registros activos</span></div>
-            <div class="metric"><b>2</b><span>prioridades a migrar hoy</span></div>
-          </div>
-
-          <aside class="story-panel" id="growthPanel">
-            <h3>Prioridad de migración inmediata</h3>
-            <ol class="growth-sequence">
-              <li><strong>Nómina Maestro:</strong> fuente central de dotación (salir de Sheets)</li>
-              <li><strong>Nuevos Ingresos:</strong> expedientes e incorporación (salir de Sheets)</li>
-              <li><strong>Contratos:</strong> en desarrollo por Informática (pendiente Carta Gantt)</li>
-              <li><strong>Otras oficinas:</strong> mantendrán orden y podrán sumarse después</li>
-            </ol>
-            <div class="support-impact">
-              <strong>Sostener todo en planillas ya llegó a su límite.</strong>
-              <p>Cada cambio requiere mantención manual y aumenta el riesgo operativo sobre datos críticos de personas.</p>
+            <div class="ecosystem-coordination-note">
+              <strong>Migrar las tres aplicaciones centrales dentro de un mismo alcance coordinado.</strong>
+              <p>Conservar la cola JSON, el acceso a dotación y la importación del Excel exportado desde CAS Chile.</p>
             </div>
           </aside>
         </div>
@@ -63,5 +84,5 @@
       <div class="detail-body" id="appDetailBody"></div>
     </div>
   </div>
-  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>03 / 08</strong></div>
+  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>03 / 07</strong></div>
 </section>
