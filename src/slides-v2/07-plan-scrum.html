@@ -3,12 +3,13 @@
   <div class="content">
     <p class="eyebrow">Metodología propuesta · Scrumban (Kanban operativo + Macro-hitos tipo Carta Gantt)</p>
     <h2>Plan Scrumban: flujo flexible con macro-hitos estimados</h2>
-    <p class="lede">Ante proyectos simultáneos y urgencias operativas, <strong>Kanban</strong> gestiona el día a día sin romper entregas y los <strong>4 macro-hitos</strong> dan visibilidad ejecutiva a Dirección (Dic 2026 – Abr 2027).</p>
+    <p class="lede">El tablero Scrumban ordena el trabajo por capacidad y validación; los macro-hitos estiman cuándo revisar resultados con Dirección (Dic 2026 – Abr 2027).</p>
 
     <div class="scrum-bar" aria-label="Reglas Scrumban">
       <div class="scrum-pill-group">
         <span class="scrum-meta-pill"><strong>WIP máx. 2:</strong> cerrar tareas antes de abrir nuevas</span>
         <span class="scrum-meta-pill"><strong>Carril Expedite:</strong> urgencias visibles y justificadas</span>
+        <span class="scrum-meta-pill"><strong>Fechas:</strong> tareas revisables · hitos referenciales</span>
       </div>
       <div class="scrum-ceremonies">
         <span>Sync semanal (15')</span><i>→</i><span>Repriorización</span><i>→</i><span>Demo por Hito</span>
@@ -25,73 +26,63 @@
         <div class="kanban-cols">
           <div class="kanban-col">
             <div class="kanban-head kanban-head--dark"><span>BACKLOG</span><small>Priorizado</small></div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--hr">RR.HH.</span>Formularios Nuevos Ingresos</div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Traspaso a Nómina SQL</div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--tic">TIC</span>Auditoría permisos y backup</div>
+            <div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div>
           </div>
           <div class="kanban-col">
             <div class="kanban-head"><span>EN CURSO</span><small>WIP ≤ 2</small></div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--tic">TIC</span>Habilitar SQL QA y roles</div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Modelo tablas (14 pestañas)</div>
+            <div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div>
           </div>
           <div class="kanban-col">
             <div class="kanban-head kanban-head--teal"><span>PRUEBAS QA</span><small>Validación</small></div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--hr">RR.HH.</span>Concurrencia y casos reales</div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Simulacro cierre mensual</div>
+            <div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div>
           </div>
           <div class="kanban-col">
             <div class="kanban-head kanban-head--amber"><span>LISTO / HITO</span><small>Entregado</small></div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--mix">Mixto</span>Factibilidad y alcance QA</div>
-            <div class="kanban-item"><span class="scrum-owner scrum-owner--hr">RR.HH.</span>Corte y Sheets histórico</div>
+            <div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div><div class="kanban-ticket-slot" aria-hidden="true"></div>
           </div>
+          <div class="kanban-item kanban-flow-ticket" aria-hidden="true"><span class="scrum-owner scrum-owner--mix">Mixto</span><strong>Modelar datos de dotación</strong><small class="kanban-ticket-status"></small></div>
+          <div class="kanban-item kanban-flow-ticket kanban-flow-ticket--b" aria-hidden="true"><span class="scrum-owner scrum-owner--tic">TIC</span><strong>Habilitar QA y roles</strong><small class="kanban-ticket-status"></small></div>
+          <div class="kanban-item kanban-flow-ticket kanban-flow-ticket--c" aria-hidden="true"><span class="scrum-owner scrum-owner--hr">RR.HH.</span><strong>Integrar Nuevos Ingresos</strong><small class="kanban-ticket-status"></small></div>
+          <div class="kanban-item kanban-flow-ticket kanban-flow-ticket--d" aria-hidden="true"><span class="scrum-owner scrum-owner--mix">Mixto</span><strong>Validar contratos y reglas</strong><small class="kanban-ticket-status"></small></div>
         </div>
       </div>
 
-      <!-- Parte 2: Macro-hitos tipo Carta Gantt con estimación de fechas -->
-      <div class="gantt-strip" aria-label="Carta Gantt de macro-hitos estimados">
-        <article class="gantt-phase">
-          <div class="gantt-top">
-            <span class="gantt-tag">HITO 1</span>
-            <strong class="gantt-date">Dic 2026 – Ene 2027</strong>
+      <!-- Parte 2: Carta Gantt con eje temporal y barras por hito -->
+      <section class="gantt-chart" aria-label="Carta Gantt con ventanas objetivo por mes, desde diciembre de 2026 hasta abril de 2027">
+        <div class="gantt-chart-title">
+          <strong>Carta Gantt · hitos y ventanas objetivo</strong>
+          <span>Estimación referencial · diciembre 2026 a abril 2027</span>
+        </div>
+        <div class="gantt-axis" aria-hidden="true">
+          <span class="gantt-axis-label">Hito / actividad</span>
+          <div class="gantt-months"><span>Dic 2026</span><span>Ene 2027</span><span>Feb 2027</span><span>Mar 2027</span><span>Abr 2027</span></div>
+          <span class="gantt-axis-window">Ventana</span>
+        </div>
+        <div class="gantt-chart-rows">
+          <div class="gantt-row">
+            <div class="gantt-row-label"><span class="gantt-tag">HITO 1</span><div><strong>Factibilidad y entorno QA</strong><small>Motor, accesos, modelo y fuente CAS Chile</small></div></div>
+            <div class="gantt-track"><span class="gantt-timeline-bar gantt-timeline-bar--navy" style="grid-column: 1 / 3;">Factibilidad · modelo · ambiente</span></div>
+            <span class="gantt-row-window">Dic – Ene</span>
           </div>
-          <h3>Factibilidad y QA SQL</h3>
-          <p>Motor SQL, ambiente QA aislado, lectura CAS Chile (o carga controlada) y modelo de datos.</p>
-          <div class="gantt-bar"><span style="left: 0%; width: 26%;"></span></div>
-        </article>
-
-        <article class="gantt-phase">
-          <div class="gantt-top">
-            <span class="gantt-tag gantt-tag--teal">HITO 2</span>
-            <strong class="gantt-date">Feb 2027</strong>
+          <div class="gantt-row">
+            <div class="gantt-row-label"><span class="gantt-tag gantt-tag--teal">HITO 2</span><div><strong>Nómina Maestro en QA</strong><small>Estados, bajas y cierre mensual</small></div></div>
+            <div class="gantt-track"><span class="gantt-timeline-bar gantt-timeline-bar--teal" style="grid-column: 3 / 4;">Migración y validación</span></div>
+            <span class="gantt-row-window">Febrero</span>
           </div>
-          <h3>Nómina Maestro en QA</h3>
-          <p>Migración de Estados, Bajas y Cierre Mensual + pruebas internas de concurrencia.</p>
-          <div class="gantt-bar"><span class="gantt-fill--teal" style="left: 25%; width: 25%;"></span></div>
-        </article>
-
-        <article class="gantt-phase">
-          <div class="gantt-top">
-            <span class="gantt-tag gantt-tag--teal">HITO 3</span>
-            <strong class="gantt-date">Mar 2027</strong>
+          <div class="gantt-row">
+            <div class="gantt-row-label"><span class="gantt-tag gantt-tag--teal">HITO 3</span><div><strong>Nuevos Ingresos en QA</strong><small>Formularios, jornada e integración con Nómina Maestro</small></div></div>
+            <div class="gantt-track"><span class="gantt-timeline-bar gantt-timeline-bar--teal" style="grid-column: 4 / 5;">Integración y pruebas</span></div>
+            <span class="gantt-row-window">Marzo</span>
           </div>
-          <h3>Nuevos Ingresos en QA</h3>
-          <p>Migración de formularios y jornada + traspaso directo a Nómina SQL y pruebas integrales.</p>
-          <div class="gantt-bar"><span class="gantt-fill--teal" style="left: 50%; width: 25%;"></span></div>
-        </article>
-
-        <article class="gantt-phase gantt-phase--final">
-          <div class="gantt-top">
-            <span class="gantt-tag gantt-tag--amber">HITO 4</span>
-            <strong class="gantt-date">Abr 2027</strong>
+          <div class="gantt-row">
+            <div class="gantt-row-label"><span class="gantt-tag gantt-tag--amber">HITO 4</span><div><strong>Paralelo y salida</strong><small>Ciclo paralelo, auditoría TIC y salida de Sheets</small></div></div>
+            <div class="gantt-track"><span class="gantt-timeline-bar gantt-timeline-bar--amber" style="grid-column: 5 / 6;">Ciclo paralelo · cierre</span></div>
+            <span class="gantt-row-window">Abril</span>
           </div>
-          <h3>Paralelo y Salida</h3>
-          <p>1 ciclo real en paralelo (0 diferencias), auditoría TIC y congelamiento de Sheets.</p>
-          <div class="gantt-bar"><span class="gantt-fill--amber" style="left: 74%; width: 26%;"></span></div>
-        </article>
-      </div>
+        </div>
+      </section>
     </div>
 
-    <div class="big-callout">Fechas referenciales sujetas a prioridad operativa: los <strong>macro-hitos</strong> cumplen con el seguimiento tipo Carta Gantt para Dirección, mientras <strong>Kanban</strong> absorbe urgencias de otros proyectos con total transparencia.</div>
   </div>
-  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>07 / 08</strong></div>
+  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>06 / 07</strong></div>
 </section>

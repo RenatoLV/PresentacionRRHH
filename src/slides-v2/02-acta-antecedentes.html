@@ -1,42 +1,60 @@
 <section class="slide" data-slide="acta" aria-roledescription="diapositiva">
   <div class="brand">GESTIÓN DE PERSONAS　·　SOLICITUD A INFORMÁTICA</div>
   <div class="content">
-    <p class="eyebrow">Antecedente · Acta de reunión de trabajo (4 de noviembre de 2026)</p>
-    <h2>Acuerdos con Informática y nuestro siguiente foco</h2>
-    <p class="lede">En la reunión entre la Dirección de RR.HH. y el Depto. de Gestión de Sistemas y TIC se definió el camino para Contratos. Ahora necesitamos avanzar en la migración de <strong>Nómina Maestro</strong> y <strong>Nuevos Ingresos</strong>.</p>
+    <p class="eyebrow">Dependencias entre aplicaciones · ejemplo de integración</p>
+    <h2>Contratos depende de datos y procesos compartidos</h2>
+    <p class="lede">Nómina Maestro y Nuevos Ingresos preparan los registros que Contratos interpreta para aplicar reglas de negocio y generar documentos. La integración debe conservar la estructura, los catálogos y el contexto de cada cambio.</p>
 
-    <div class="v2-acta-grid">
-      <article class="v2-card">
-        <span class="v2-badge">1 · LO QUE SE REVISÓ</span>
-        <h3>Contratos RR.HH. vs. Contratos Informática</h3>
-        <ul class="v2-list">
-          <li><strong>RR.HH.</strong> presentó su app de Contratos (Google Sheets + Apps Script); Informática destacó el avance y consultó por el impacto de migrar desde Sheets.</li>
-          <li><strong>Informática</strong> mostró su app en desarrollo, que ya cuenta con <strong>integración a Presupuesto</strong> y <strong>firma digital</strong>.</li>
-          <li>Se identificó la <strong>integración con sistemas municipales</strong> como la principal dificultad técnica.</li>
-        </ul>
+    <div class="v2-integration-flow" aria-label="Flujo de integración entre las aplicaciones">
+      <div class="v2-integration-sources">
+        <article class="v2-integration-card v2-integration-card--source">
+          <span class="v2-integration-kicker">APLICACIÓN DE DOTACIÓN</span>
+          <h3>Nómina Maestro</h3>
+          <p>Administra información de funcionarios, jornadas y reglas de estado. Registra cambios que se aplican en fechas programadas.</p>
+          <div class="v2-integration-metric"><strong>2.434</strong><span>funcionarios · <strong>286</strong> horarios distintos</span></div>
+        </article>
+        <article class="v2-integration-card v2-integration-card--source v2-integration-card--new">
+          <span class="v2-integration-kicker">APLICACIÓN DE INGRESO</span>
+          <h3>Nuevos Ingresos</h3>
+          <p>Incorpora personas y también crea filas en la cola que procesa Contratos.</p>
+        </article>
+      </div>
+
+      <div class="v2-integration-arrow" aria-hidden="true">→</div>
+
+      <article class="v2-integration-card v2-integration-card--payload">
+        <span class="v2-integration-kicker">INTERFAZ ACTUAL · SHEETS + JSON</span>
+        <h3>Tareas programadas</h3>
+        <p>Cada fila comunica una acción y su contexto mediante <code>DATOS_JSON</code>.</p>
+        <div class="v2-json-structure" aria-label="Estructura resumida del JSON">
+          <span>Estado de acción</span>
+          <span>Datos anteriores y nuevos</span>
+          <span>Horario, profesión y otros datos normalizados</span>
+          <span>Fechas y actos administrativos</span>
+        </div>
+        <p class="v2-integration-note">La aplicación receptora interpreta el estado para aplicar la regla correspondiente.</p>
+        <div class="v2-state-examples">
+          <span>Estados registrados en la cola de tareas</span>
+          <strong>Prórrogas <b>229</b></strong>
+          <strong>Nuevos ingresos <b>127</b></strong>
+          <strong>Modificación de horario <b>44</b></strong>
+        </div>
       </article>
 
-      <article class="v2-card">
-        <span class="v2-badge v2-badge--teal">2 · DECISIÓN Y SEGUIMIENTO</span>
-        <h3>Acuerdo del Director de RR.HH.</h3>
-        <ul class="v2-list">
-          <li>Consultado don <strong>Leonardo Hernández Cona</strong>, se decidió continuar con la aplicación de Informática.</li>
-          <li><strong>Reglas de negocio:</strong> RR.HH. entrega las reglas ya probadas de su app como base para Informática.</li>
-          <li><strong>Pruebas conjuntas:</strong> Informática y Personal coordinarán pruebas con los modelos de contrato y firmas.</li>
-        </ul>
-      </article>
+      <div class="v2-integration-arrow" aria-hidden="true">→</div>
 
-      <article class="v2-card v2-card--amber">
-        <span class="v2-badge v2-badge--amber">3 · PENDIENTE Y NUEVO FOCO</span>
-        <h3>Carta Gantt y salida de Google Sheets</h3>
-        <ul class="v2-list">
-          <li><strong>Pendiente de Informática:</strong> informar el plazo mediante la <strong>Carta Gantt</strong> (etapas, responsables y fecha estimada de uso de Contratos).</li>
-          <li><strong>Nuevo foco de RR.HH.:</strong> mientras Informática avanza con Contratos, queremos preparar la migración a base de datos de <strong>Nómina Maestro</strong> y <strong>Nuevos Ingresos</strong>.</li>
-        </ul>
+      <article class="v2-integration-card v2-integration-card--consumer">
+        <span class="v2-integration-kicker">APLICACIÓN RECEPTORA</span>
+        <h3>Contratos</h3>
+        <p>Lee la tarea y adapta dinámicamente sus reglas y formatos según el estado recibido.</p>
+        <div class="v2-contract-outputs">
+          <span>Contratos</span>
+          <span>Decretos y actos administrativos</span>
+        </div>
       </article>
     </div>
 
-    <div class="big-callout">Alcance claro: <strong>Contratos</strong> lo desarrolla Informática (según Carta Gantt); <strong>Nómina Maestro</strong> y <strong>Nuevos Ingresos</strong> son el foco inmediato de transición desde Google Sheets a SQL institucional.</div>
+    <div class="big-callout"><strong>Implicancia para la migración:</strong> Contratos requiere coordinar la estructura y las interfaces de Nómina Maestro y Nuevos Ingresos. Migrar una aplicación por separado puede dejar fuera datos y reglas que hoy aportan las otras.</div>
   </div>
-  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>02 / 08</strong></div>
+  <div class="foot"><span>DIRECCIÓN DE RECURSOS HUMANOS　·　MODERNIZACIÓN DE LA GESTIÓN</span><strong>02 / 07</strong></div>
 </section>
